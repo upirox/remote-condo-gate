@@ -65,7 +65,7 @@ Notes:
 ## ESPHome
 
 `esphome/remote-condo-gate.yaml` exposes a single **Open gate** button. Each
-press drives GPIO4 high for 500 ms, followed by a 3 s lockout so that double
+press drives GPIO4 high for 1500 ms, followed by a 3 s lockout so that double
 taps do not send two pulses. Wi-Fi, API, OTA and logging come from a shared
 package (`packages: common: !include ...`): adjust the path to your own file.
 
