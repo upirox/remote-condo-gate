@@ -7,3 +7,4 @@ cad/logo_local.scad
 *.3mf
 *.gcode
 .DS_Store
+!docs/*.svg
