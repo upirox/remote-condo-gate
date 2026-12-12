@@ -49,6 +49,13 @@ nut_af = iv ? 21 : 24;
 nut_h  = iv ? 4 : 6;      // inner_box: thin nut, the PSU fuse is 7 mm from the inner wall face
 nut_ch = iv ? 0.8 : 1.5;  // thread lead-in chamfer on each nut face
 
+// print aid: thin disc on the bed under the conduit end of the body (the body stands
+// on a 1.6 mm ring otherwise). Remove after printing: cut the disc away around the
+// socket and open the centre with a cutter or an 11 mm drill bit.
+print_pad = true;
+pad_d     = 34;
+pad_t     = 0.6;
+
 $fn = 96;
 
 r_b  = sock_bore / 2;
@@ -116,7 +123,10 @@ module nut() {
   }
 }
 
-if (part == "body")      translate([0, 0, z_top]) rotate([180, 0, 0]) body();   // conduit end on the bed
+if (part == "body") {                                // conduit end on the bed
+  translate([0, 0, z_top]) rotate([180, 0, 0]) body();
+  if (print_pad) cylinder(d = pad_d, h = pad_t);
+}
 else if (part == "nut")  nut();
 else {
   // preview: wall section 3 mm, nut inside
