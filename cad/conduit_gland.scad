@@ -3,7 +3,8 @@
 //  into a junction box (or any wall up to ~6 mm thick).
 //  Outside: conduit socket (same as the boxes: snap rings + stop) and a
 //  hex flange with a groove for the 1.5 mm silicone cord.
-//  Inside: threaded shank + hex nut. Box hole: hole_d (18.5 mm).
+//  Inside: threaded shank + hex nut. Box hole: hole_d.
+//  variant = "junction" (hole 18.5-19 mm) or "inner_box" (existing 16.3 mm hole).
 //  Thread: printed round-profile thread (pitch 2.5), no library needed.
 //  Conduit side sealed with 3:1 adhesive-lined heat-shrink.
 //  Parametric - OpenSCAD 2021+
@@ -14,6 +15,9 @@
 // =====================================================================
 
 part = "assembly";
+variant = "junction";     // "junction": junction box, hole 18.5-19 mm, walls up to ~7 mm
+                          // "inner_box": existing 16.3 mm hole on the inner box (3 mm wall)
+iv = variant == "inner_box";
 
 // conduit socket (same values as the boxes)
 tube_od   = 10.5;
@@ -26,22 +30,23 @@ snap_d    = tube_od - 0.8;
 pass_d    = 8;            // wire passage through the stop and the shank
 
 // flange + seal
-fl_af  = 26;              // flange hex across flats
+fl_af  = iv ? 23 : 26;    // flange: hex across flats, or diameter of the round flange (inner_box)
+fl_round = iv;            // inner_box: round flange, clears the lid skirt above the hole
 fl_t   = 4;               // flange thickness
-gr_r   = 11;              // groove centre radius (cord ring ~69 mm long)
+gr_r   = iv ? 9.9 : 11;   // groove centre radius (cord ring ~62 / ~69 mm long)
 gr_w   = 2.0;  gr_d = 1.15;   // same groove as the boxes: 1.5 mm cord, ~23% compression
 
 // thread (round profile made by twisting an offset circle)
-th_D   = 18;              // major diameter
-th_p   = 2.5;             // pitch
-th_e   = 0.6;             // offset: thread depth = 2*th_e
+th_D   = iv ? 15.8 : 18;   // major diameter
+th_p   = iv ? 2.0 : 2.5;   // pitch
+th_e   = iv ? 0.5 : 0.6;   // offset: thread depth = 2*th_e
 th_clr = 0.3;             // radial play in the nut
-sh_len = 14;              // shank length: wall up to ~6 mm + nut
+sh_len = iv ? 9 : 14;     // shank length: wall + nut (inner_box: 3 mm wall + 5 mm nut)
 hole_d = th_D + 0.5;      // hole to drill/cut in the box (18.5-19 mm)
 
 // nut
-nut_af = 24;
-nut_h  = 6;
+nut_af = iv ? 21 : 24;
+nut_h  = iv ? 5 : 6;      // inner_box: fits the 8 mm between the left wall and the PSU board
 
 $fn = 96;
 
@@ -66,7 +71,7 @@ module body() {
   difference() {
     union() {
       // flange (wall face at z = 0)
-      hex(fl_af, fl_t);
+      if (fl_round) cylinder(d = fl_af, h = fl_t); else hex(fl_af, fl_t);
       // socket, with a 45 degree transition from the flange (printable upside down)
       hull() {
         translate([0, 0, fl_t - 0.01]) cylinder(r = fl_af/2, h = 0.01);
@@ -123,5 +128,5 @@ else {
   color("gray", 0.5) translate([0, 0, z_b0 + ch]) cylinder(d = tube_od, h = sock_len + 20);
 }
 
-echo(str("Gland: drill ", hole_d, " mm, flange hex ", fl_af, ", nut hex ", nut_af,
+echo(str("Gland (", variant, "): hole ", hole_d, " mm, flange ", fl_af, ", nut hex ", nut_af,
          ", cord ring ", round(2*PI*gr_r), " mm, length ", z_top + sh_len, " mm"));

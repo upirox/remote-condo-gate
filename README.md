@@ -81,7 +81,7 @@ Select the part with the `part` variable at the top of each file and export STL.
 | `inner_box.scad` | `box`, `lid` | box: floor down · lid: exported ready |
 | `conduit_coupler.scad` | (single part) | standing on one end, no supports |
 | `conduit_clip.scad` | (set `mount`, `n`) | exported ready: C profile on the bed |
-| `conduit_gland.scad` | `body`, `nut` | exported ready: body on the conduit end, nut flat |
+| `conduit_gland.scad` | `body`, `nut` (`variant`: `junction` / `inner_box`) | exported ready: body on the conduit end, nut flat |
 
 Material: **ASA** in a light colour (UV resistant, stays cooler in the sun).
 4 walls, 5 top/bottom layers; clamp 50–60 % gyroid, boxes 25–30 %.
