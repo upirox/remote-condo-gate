@@ -41,12 +41,13 @@ th_D   = iv ? 15.8 : 18;   // major diameter
 th_p   = iv ? 2.0 : 2.5;   // pitch
 th_e   = iv ? 0.5 : 0.6;   // offset: thread depth = 2*th_e
 th_clr = 0.3;             // radial play in the nut
-sh_len = iv ? 9 : 14;     // shank length: wall + nut (inner_box: 3 mm wall + 5 mm nut)
+sh_len = iv ? 7 : 14;     // shank length: wall + nut (inner_box: 3 mm wall + 4 mm nut, tip 3 mm from the PSU fuse)
 hole_d = th_D + 0.5;      // hole to drill/cut in the box (18.5-19 mm)
 
 // nut
 nut_af = iv ? 21 : 24;
-nut_h  = iv ? 5 : 6;      // inner_box: fits the 8 mm between the left wall and the PSU board
+nut_h  = iv ? 4 : 6;      // inner_box: thin nut, the PSU fuse is 7 mm from the inner wall face
+nut_ch = iv ? 0.8 : 1.5;  // thread lead-in chamfer on each nut face
 
 $fn = 96;
 
@@ -110,8 +111,8 @@ module nut() {
     }
     translate([0, 0, -0.01]) thread_solid(rc + th_clr, nut_h + 0.02);
     // lead-in chamfers
-    translate([0, 0, -0.01]) cylinder(r1 = th_D/2 + 0.6, r2 = rc - th_e, h = 1.5);
-    translate([0, 0, nut_h - 1.49]) cylinder(r1 = rc - th_e, r2 = th_D/2 + 0.6, h = 1.5);
+    translate([0, 0, -0.01]) cylinder(r1 = th_D/2 + 0.3, r2 = rc - th_e, h = nut_ch);
+    translate([0, 0, nut_h - nut_ch + 0.01]) cylinder(r1 = rc - th_e, r2 = th_D/2 + 0.3, h = nut_ch);
   }
 }
 
